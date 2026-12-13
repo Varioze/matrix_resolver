@@ -14,18 +14,18 @@ public class MRExecutionTest {
       ========DEFAULTS MATRIX========
     */
     double [][] matrix_2x2 = {{1, 2},
-            {3, 4}};
+                              {3, 4}};
 
     double [][] matrix_2x3 = {{1, 2, 3},
-            {4, 5, 6}};
+                              {4, 5, 6}};
 
     double [][] matrix_3x2 = {{1,2},
-            {3,4},
-            {5,6}};
+                              {3,4},
+                              {5,6}};
 
     double [][] matrix_3x3 = {{1, 2, 3},
-            {4, 5, 6},
-            {7, 8, 9}};
+                              {4, 5, 6},
+                              {7, 8, 9}};
     //==============================
 
     MRExecution exec;

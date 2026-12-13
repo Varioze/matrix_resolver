@@ -3,10 +3,6 @@ package language;
 import mth.Matrix;
 
 public class MRValue {
-    public final static int MATRIX_TYPE = 0;
-    public final static int DOUBLE_TYPE = 1;
-
-    private final int value_type;
 
     private Matrix m;
 
@@ -14,12 +10,10 @@ public class MRValue {
 
     public MRValue(Matrix m){
         this.m = m;
-        value_type = MATRIX_TYPE;
     }
 
     public MRValue(Double d){
         this.d = d;
-        value_type = DOUBLE_TYPE;
     }
 
     /**

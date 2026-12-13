@@ -1,8 +1,9 @@
 package ui.frame;
 
 import javax.swing.*;
+import java.awt.*;
 
-public class Frame extends JFrame {
+public class MFrame extends JFrame {
     /**
      * width of the frame
      */
@@ -12,7 +13,7 @@ public class Frame extends JFrame {
      */
     public static final int FRAME_HEIGHT = 950;
 
-    public Frame(){
+    public MFrame(){
         super("Matrix Resolver");
         this.setSize(FRAME_WIDTH,FRAME_HEIGHT);
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
