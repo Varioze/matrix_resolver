@@ -1,5 +1,6 @@
 package ui.panel;
 
+import language.MRValue;
 import ui.frame.MFrame;
 
 import javax.swing.*;
@@ -11,6 +12,12 @@ import static java.awt.GridBagConstraints.*;
 public class CalcPanel extends JPanel {
 
     private final MainPanel parent;
+
+    //COMPONENTS
+    private final ButtonContainerPanel button_cont_panel;
+    private final TermPanel term_panel;
+    private final LogPanel log_panel;
+    private final ScreenPanel screen_panel;
 
     /*
         0,0btn     0,1btn
@@ -25,46 +32,64 @@ public class CalcPanel extends JPanel {
         GridBagConstraints gbc;
         this.setLayout(layout);
 
-        //=======ScreenPanel========
-        gbc = new GridBagConstraints();
-        gbc.gridx = 1;
-        gbc.gridy = 1;
-        gbc.fill = BOTH;
-        gbc.weightx = 1;
-        gbc.weighty = 0.4;
-
-        this.add(new ScreenPanel(),gbc);
         //=========LogPanel=========
         gbc = new GridBagConstraints();
         gbc.gridx = 0;
         gbc.gridy = 1;
         gbc.gridheight = 2;
         gbc.fill = BOTH;
-        gbc.weightx = 1;
-        gbc.weighty = 1;
+        gbc.weightx = 0.1;
+        gbc.weighty = 0.9;
 
-        this.add(new LogPanel(),gbc);
+        this.log_panel = new LogPanel();
+        this.add(log_panel,gbc);
         //=========TermPanel========
         gbc = new GridBagConstraints();
         gbc.gridx = 1;
         gbc.gridy = 2;
         gbc.fill = BOTH;
-        gbc.weightx = 0;
+        gbc.weightx = 0.8;
         gbc.weighty = 0.4;
 
-        this.add(new TermPanel(),gbc);
+        this.term_panel = new TermPanel(this);
+        this.add(term_panel,gbc);
+
+        //=======ScreenPanel========
+        gbc = new GridBagConstraints();
+        gbc.gridx = 1;
+        gbc.gridy = 1;
+        gbc.fill = BOTH;
+        gbc.weightx = 0;
+        gbc.weighty = 0.5;
+
+        this.screen_panel = new ScreenPanel();
+        this.add(screen_panel,gbc);
+
         //===ButtonContainerPanel===
         gbc = new GridBagConstraints();
         gbc.gridx = 0;
         gbc.gridy = 0;
         gbc.gridwidth = 2;
         gbc.fill = BOTH;
-        gbc.weightx = 0;
+        gbc.weightx = 1;
         gbc.weighty = 0.1;
 
-        this.add(new ButtonContainerPanel(),gbc);
+        this.button_cont_panel = new ButtonContainerPanel();
+        this.add(button_cont_panel,gbc);
     }
 
     public void debug(){
+    }
+
+    public void add_log(String s){
+        this.log_panel.add_log(s);
+    }
+
+    public void add_to_screen(String k, MRValue v){
+        screen_panel.add_var_to_screen(k,v);
+    }
+
+    public void clear_screen(){
+        screen_panel.clear_screen();
     }
 }

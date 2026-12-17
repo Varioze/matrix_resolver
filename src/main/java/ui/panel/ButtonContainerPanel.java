@@ -7,7 +7,7 @@ public class ButtonContainerPanel extends JPanel {
 
     public ButtonContainerPanel(){
         super();
-        this.setBackground(Color.ORANGE);
+        this.setBackground(Color.LIGHT_GRAY);
 
     }
 }

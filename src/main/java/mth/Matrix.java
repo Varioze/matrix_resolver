@@ -209,10 +209,10 @@ public class Matrix implements IMatrix{
         StringBuilder res = new StringBuilder();
 
         for (int row = 0; row < nb_row; row++){
-            res.append("| ");
+            res.append("|");
             for (int col = 0; col < nb_col; col++){
                 res.append(get_elem(row, col));
-                res.append(" ");
+                res.append(",");
             }
             res.append("|\n");
         }

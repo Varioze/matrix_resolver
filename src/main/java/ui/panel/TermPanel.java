@@ -1,11 +1,14 @@
 package ui.panel;
 
 import language.MRExecution;
+import language.MRValue;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
+import java.util.Map;
 
 import static java.awt.event.KeyEvent.VK_ENTER;
 
@@ -18,29 +21,66 @@ public class TermPanel extends JPanel{
 
     private final JScrollPane term_container;
 
-    private final JLabel info;
+    private final JPanel info;
 
-    public TermPanel(){
+    private final CalcPanel parent;
+
+    public TermPanel(CalcPanel parent){
         super();
+        this.parent = parent;
         this.setBackground(Color.BLACK);
         this.exec = new MRExecution();
         BorderLayout layout = new BorderLayout();
         this.setLayout(layout);
 
-        this.info = new JLabel("cxddcx");
-        this.info.setOpaque(true);
-        this.info.setFocusable(false);
-        this.info.setBackground(Color.PINK);
+        this.info = create_term_info();
         this.add(info,BorderLayout.NORTH);
 
         this.term = new JTextArea();
         this.term.setLineWrap(true);
-        this.term.setFont(new Font(Font.SERIF,Font.PLAIN,25));
-        this.term.setBackground(Color.RED);
+        this.term.setFont(new Font(Font.SANS_SERIF,Font.PLAIN,25));
+        this.term.setBorder(BorderFactory.createBevelBorder(0));
+        this.term.setForeground(Color.GREEN);
+        this.term.setBackground(Color.BLACK);
 
         this.term_container = new JScrollPane(term);
         this.add(term_container,BorderLayout.CENTER);
 
+    }
+
+    private JPanel create_term_info(){
+        JPanel cont = new JPanel();
+        cont.setBackground(Color.DARK_GRAY);
+        FlowLayout layout = new FlowLayout();
+        layout.setAlignment(FlowLayout.LEFT);
+        cont.setLayout(layout);
+
+        JLabel txt = new JLabel("Terminal");
+        txt.setOpaque(false);
+        txt.setForeground(Color.GREEN);
+        cont.add(txt);
+
+        JButton exec_btn = new JButton();
+        exec_btn.setPreferredSize(new Dimension(30,30));
+        exec_btn.addActionListener((ActionEvent e) -> {
+            parent.add_log(this.exec.execute(term.getText()));
+            this.term.setText("");
+            parent.clear_screen();
+            add_var_to_screen();
+        });
+        cont.add(exec_btn);
+
+        return cont;
+    }
+
+    private void add_var_to_screen(){
+        for (String k : exec.get_cache().keySet()){
+            MRValue v = exec.get_from_cache(k);
+            if (v != null){
+                System.out.println("cc");
+                parent.add_to_screen(k,v);
+            }
+        }
     }
 
 }

@@ -67,7 +67,7 @@ public class MRExecution {
             int args_index = 0;
             for (int i = 0; i < decomp[3].length(); i++) {
                 char c = decomp[3].charAt(i);
-                if (c != SEP) {
+                if (c != SEP && c != ' ') {
                     args[args_index] += c;
                 } else args_index++;
             }
@@ -145,18 +145,15 @@ public class MRExecution {
         String[] res = new String[2];
         String var="";
         int beginindex=-1;
-        boolean fst_space_checked = false;
         for (int i = 0; i < line.length(); i++) {
             char c = line.charAt(i);
             if (c == '=') {
                 beginindex = i+1;
                 break;
             }
-            if (c == ' ' && !fst_space_checked)
-                fst_space_checked = true;
-            else if (c == ',')
+            if (c == ',')
                 var += SEP;
-            else
+            else if (c != ' ')
                 var+=c;
         }
         if (beginindex == -1) beginindex = line.length();
@@ -227,7 +224,6 @@ public class MRExecution {
             else
                 args+=c;
         }
-
         return args;
     }
 
@@ -239,4 +235,5 @@ public class MRExecution {
         return cache.get(key);
     }
 
+    public Map<String,MRValue> get_cache(){return cache;}
 }
