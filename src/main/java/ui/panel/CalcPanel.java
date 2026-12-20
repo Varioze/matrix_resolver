@@ -38,8 +38,8 @@ public class CalcPanel extends JPanel {
         gbc.gridy = 1;
         gbc.gridheight = 2;
         gbc.fill = BOTH;
-        gbc.weightx = 0.1;
-        gbc.weighty = 0.9;
+        gbc.weightx = 0.3;
+        gbc.weighty = 0;
 
         this.log_panel = new LogPanel();
         this.add(log_panel,gbc);
@@ -48,8 +48,8 @@ public class CalcPanel extends JPanel {
         gbc.gridx = 1;
         gbc.gridy = 2;
         gbc.fill = BOTH;
-        gbc.weightx = 0.8;
-        gbc.weighty = 0.4;
+        gbc.weightx = 0.7;
+        gbc.weighty = 0.3;
 
         this.term_panel = new TermPanel(this);
         this.add(term_panel,gbc);
@@ -60,7 +60,7 @@ public class CalcPanel extends JPanel {
         gbc.gridy = 1;
         gbc.fill = BOTH;
         gbc.weightx = 0;
-        gbc.weighty = 0.5;
+        gbc.weighty = 0.8;
 
         this.screen_panel = new ScreenPanel();
         this.add(screen_panel,gbc);
@@ -71,10 +71,10 @@ public class CalcPanel extends JPanel {
         gbc.gridy = 0;
         gbc.gridwidth = 2;
         gbc.fill = BOTH;
-        gbc.weightx = 1;
+        gbc.weightx = 0;
         gbc.weighty = 0.1;
 
-        this.button_cont_panel = new ButtonContainerPanel();
+        this.button_cont_panel = new ButtonContainerPanel(parent);
         this.add(button_cont_panel,gbc);
     }
 

@@ -16,6 +16,7 @@ public class MFrame extends JFrame {
     public MFrame(){
         super("Matrix Resolver");
         this.setSize(FRAME_WIDTH,FRAME_HEIGHT);
+        this.setMinimumSize(new Dimension(FRAME_WIDTH,FRAME_HEIGHT));
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setResizable(true);
     }

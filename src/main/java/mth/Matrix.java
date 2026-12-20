@@ -212,7 +212,8 @@ public class Matrix implements IMatrix{
             res.append("|");
             for (int col = 0; col < nb_col; col++){
                 res.append(get_elem(row, col));
-                res.append(",");
+                if (col != nb_col-1)
+                    res.append(",");
             }
             res.append("|\n");
         }

@@ -14,6 +14,7 @@ public class ScreenPanel extends JPanel {
     public ScreenPanel(){
         super();
         this.setBackground(Color.WHITE);
+        this.setPreferredSize(new Dimension(600,400));
         this.setBorder(BorderFactory.createBevelBorder(0));
         this.setFocusable(false);
         BorderLayout layout = new BorderLayout();

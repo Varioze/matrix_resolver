@@ -29,6 +29,7 @@ public class TermPanel extends JPanel{
         super();
         this.parent = parent;
         this.setBackground(Color.BLACK);
+        this.setPreferredSize(new Dimension(600,300));
         this.exec = new MRExecution();
         BorderLayout layout = new BorderLayout();
         this.setLayout(layout);

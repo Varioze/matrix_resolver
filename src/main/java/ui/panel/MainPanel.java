@@ -5,7 +5,9 @@ import java.awt.*;
 
 public class MainPanel extends JPanel {
     //====CONST====
-    private static final String CALC = "CALC";
+    public static final String CALC = "CALC";
+
+    public static final String MANUAL = "MANUAL";
 
 
     //UI

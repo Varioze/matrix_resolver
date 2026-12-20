@@ -1,4 +1,6 @@
 package ui.btn;
 
-public class ResetButton {
+import javax.swing.*;
+
+public class ResetButton extends JButton {
 }
