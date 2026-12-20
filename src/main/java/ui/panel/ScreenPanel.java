@@ -3,6 +3,9 @@ package ui.panel;
 import language.MRValue;
 
 import javax.swing.*;
+import javax.swing.border.Border;
+import javax.swing.border.TitledBorder;
+import javax.swing.text.StyledDocument;
 import java.awt.*;
 import java.util.Arrays;
 import java.util.Map;
@@ -13,14 +16,20 @@ public class ScreenPanel extends JPanel {
 
     public ScreenPanel(){
         super();
-        this.setBackground(Color.WHITE);
+        this.setBackground(Color.DARK_GRAY);
         this.setPreferredSize(new Dimension(600,400));
-        this.setBorder(BorderFactory.createBevelBorder(0));
+
+        Border b0 = BorderFactory.createLineBorder(Color.WHITE,0);
+        TitledBorder b = BorderFactory.createTitledBorder(b0,"Screen",0,0,new Font(Font.MONOSPACED,Font.PLAIN,16));
+        b.setTitleColor(Color.GREEN);
+        this.setBorder(b);
+
         this.setFocusable(false);
         BorderLayout layout = new BorderLayout();
         this.setLayout(layout);
 
         this.card_container = new JPanel();
+        this.card_container.setBackground(Color.LIGHT_GRAY);
         this.card_container.setLayout(new GridLayout(4,4));
         this.add(card_container,BorderLayout.CENTER);
 
@@ -30,18 +39,24 @@ public class ScreenPanel extends JPanel {
         JPanel cont = new JPanel();
         BorderLayout layout = new BorderLayout();
         cont.setLayout(layout);
-
-        JLabel var_name = new JLabel(k);
-        var_name.setOpaque(true);
-        var_name.setBackground(Color.DARK_GRAY);
-        var_name.setForeground(Color.WHITE);
-        cont.add(var_name,BorderLayout.NORTH);
+        cont.setBackground(Color.DARK_GRAY);
 
         JTextPane display = new JTextPane();
         display.setFocusable(false);
+        display.setEditable(false);
+        display.setBackground(Color.LIGHT_GRAY);
+        display.setForeground(Color.BLACK);
         display.setText(v.v().toString());
 
-        cont.add(new JScrollPane(display),BorderLayout.CENTER);
+        JScrollPane p = new JScrollPane(display);
+        p.setBackground(Color.DARK_GRAY);
+        Border b0 = BorderFactory.createLineBorder(Color.LIGHT_GRAY,0);
+        TitledBorder b = BorderFactory.createTitledBorder(b0,k,0,0,new Font(Font.MONOSPACED,Font.PLAIN,16));
+        b.setTitleColor(Color.GREEN);
+        p.setBorder(b);
+
+        cont.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY,5));
+        cont.add(p,BorderLayout.CENTER);
 
         this.card_container.add(k,cont);
         this.updateUI();

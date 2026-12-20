@@ -36,15 +36,17 @@ public class TermPanel extends JPanel{
 
         this.info = create_term_info();
         this.add(info,BorderLayout.NORTH);
+        this.setBorder(null);
 
         this.term = new JTextArea();
         this.term.setLineWrap(true);
-        this.term.setFont(new Font(Font.SANS_SERIF,Font.PLAIN,25));
-        this.term.setBorder(BorderFactory.createBevelBorder(0));
-        this.term.setForeground(Color.GREEN);
-        this.term.setBackground(Color.BLACK);
+        this.term.setFont(new Font(Font.MONOSPACED,Font.PLAIN,25));
+        this.term.setBorder(BorderFactory.createLineBorder(Color.DARK_GRAY,5));
+        this.term.setForeground(Color.BLACK);
+        this.term.setBackground(Color.LIGHT_GRAY);
 
         this.term_container = new JScrollPane(term);
+        this.term_container.setBorder(null);
         this.add(term_container,BorderLayout.CENTER);
 
     }
@@ -57,6 +59,7 @@ public class TermPanel extends JPanel{
         cont.setLayout(layout);
 
         JLabel txt = new JLabel("Terminal");
+        txt.setFont(new Font(Font.MONOSPACED,Font.PLAIN,16));
         txt.setOpaque(false);
         txt.setForeground(Color.GREEN);
         cont.add(txt);

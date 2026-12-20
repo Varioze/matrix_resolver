@@ -17,14 +17,11 @@ public class ButtonContainerPanel extends JPanel {
         super();
         this.setBackground(Color.LIGHT_GRAY);
         this.setPreferredSize(new Dimension(800,100));
-        GridLayout layout = new GridLayout(1,6,25,0);
+        GridLayout layout = new GridLayout(1,6,0,0);
         this.setLayout(layout);
-
+        //this.setBorder(BorderFactory.createTitledBorder("cc"));
         this.mnl = new ManualButton(parent);
         this.rst = new ResetButton();
-        for (int i = 0; i < 4; i++) {
-            this.add(new JButton());
-        }
 
         this.add(mnl);
         this.add(rst);
