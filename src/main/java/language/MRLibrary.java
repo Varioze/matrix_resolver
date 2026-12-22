@@ -14,11 +14,16 @@ public class MRLibrary {
     public static final String SUB = "sub";
     public static final String DOT = "dot";
     public static final String MUL = "mul";
+    public static final String POW = "pow";
 
     //=======OPERATORS ONE PARAM=======
     public static final String DET = "det";
     public static final String DBL = "dbl";
     public static final String MTX = "mtx";
+    public static final String TRP = "trp";
+    public static final String ID = "idm";
+    public static final String INV = "inv";
+    public static final String COM = "com";
 
     //============COMMANDS=============
     public static final String DEF = "def";
@@ -43,6 +48,11 @@ public class MRLibrary {
         opl.put(DET,new MRDetOperator());
         opl.put(MTX,new MRMtxOperator());
         opl.put(DBL,new MRDblOperator());
+        opl.put(TRP,new MRTrpOperator());
+        opl.put(POW,new MRPowOperator());
+        opl.put(ID,new MRIdmOperator());
+        opl.put(INV,new MRInvOperator());
+        opl.put(INV,new MRComOperator());
 
 
         cmdl = new HashMap<>();
