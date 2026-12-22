@@ -11,6 +11,7 @@ public class MRAssignCommand extends MRCommand{
         if (cache == null) throw new MRException("Cache cannot be null");
         if (v == null) throw new MRException("Value cannot be null");
         for (String s : var){
+            if (!cache.containsKey(s)) throw new MRException("Variable " + s + " is not define.");
             cache.put(s,v);
         }
     }

@@ -31,6 +31,8 @@ public class CalcPanel extends JPanel {
         GridBagLayout layout = new GridBagLayout();
         GridBagConstraints gbc;
         this.setLayout(layout);
+        this.setBorder(BorderFactory.createLineBorder(Color.DARK_GRAY,15));
+        this.setBackground(Color.DARK_GRAY);
 
         //=========LogPanel=========
         gbc = new GridBagConstraints();
@@ -74,11 +76,17 @@ public class CalcPanel extends JPanel {
         gbc.weightx = 0;
         gbc.weighty = 0.1;
 
-        this.button_cont_panel = new ButtonContainerPanel(parent);
+        this.button_cont_panel = new ButtonContainerPanel(parent,this);
         this.add(button_cont_panel,gbc);
     }
 
     public void debug(){
+    }
+
+    public void reset(){
+        term_panel.reset();
+        screen_panel.reset();
+        log_panel.reset();
     }
 
     public void add_log(String s){

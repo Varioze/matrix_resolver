@@ -13,15 +13,14 @@ public class ButtonContainerPanel extends JPanel {
 
     private final ResetButton rst;
 
-    public ButtonContainerPanel(MainPanel parent){
+    public ButtonContainerPanel(MainPanel mp,CalcPanel calc){
         super();
-        this.setBackground(Color.LIGHT_GRAY);
+        this.setBackground(Color.DARK_GRAY);
         this.setPreferredSize(new Dimension(800,100));
-        GridLayout layout = new GridLayout(1,6,0,0);
+        GridLayout layout = new GridLayout(1,6,10,0);
         this.setLayout(layout);
-        //this.setBorder(BorderFactory.createTitledBorder("cc"));
-        this.mnl = new ManualButton(parent);
-        this.rst = new ResetButton();
+        this.mnl = new ManualButton(mp);
+        this.rst = new ResetButton(calc);
 
         this.add(mnl);
         this.add(rst);

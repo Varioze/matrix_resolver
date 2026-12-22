@@ -79,7 +79,7 @@ public class MRExecution {
                 return "OK -> Execution de " +'"'+line+'"';
             } catch (Exception e){
                 e.printStackTrace();
-                return "FAILED -> " + e.toString();
+                return "FAILED -> " + e.getMessage();
             }
         }
         try {
@@ -87,7 +87,7 @@ public class MRExecution {
             return "OK -> Execution de " +'"'+line+'"';
         } catch (Exception e){
             e.printStackTrace();
-            return "FAILED -> " + e.toString();
+            return "FAILED -> " + e.getMessage();
         }
 
     }

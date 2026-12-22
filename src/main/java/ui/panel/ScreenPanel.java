@@ -16,26 +16,37 @@ public class ScreenPanel extends JPanel {
 
     public ScreenPanel(){
         super();
-        this.setBackground(Color.DARK_GRAY);
         this.setPreferredSize(new Dimension(600,400));
+        this.setBackground(Color.DARK_GRAY);
+        this.setFocusable(false);
 
+        //BORDER
         Border b0 = BorderFactory.createLineBorder(Color.WHITE,0);
         TitledBorder b = BorderFactory.createTitledBorder(b0,"Screen",0,0,new Font(Font.MONOSPACED,Font.PLAIN,16));
         b.setTitleColor(Color.GREEN);
         this.setBorder(b);
+        //
 
-        this.setFocusable(false);
+        //LAYOUT
         BorderLayout layout = new BorderLayout();
         this.setLayout(layout);
+        //
 
+        //CONTAINER
         this.card_container = new JPanel();
         this.card_container.setBackground(Color.LIGHT_GRAY);
-        this.card_container.setLayout(new GridLayout(4,4));
+        this.card_container.setLayout(new GridLayout(2,2));
         this.add(card_container,BorderLayout.CENTER);
 
     }
 
     public void add_var_to_screen(String k,MRValue v){
+        JPanel card = create_card(k,v);
+        this.card_container.add(card);
+        this.updateUI();
+    }
+
+    private JPanel create_card(String k,MRValue v){
         JPanel cont = new JPanel();
         BorderLayout layout = new BorderLayout();
         cont.setLayout(layout);
@@ -49,16 +60,21 @@ public class ScreenPanel extends JPanel {
         display.setText(v.v().toString());
 
         JScrollPane p = new JScrollPane(display);
-        p.setBackground(Color.DARK_GRAY);
         Border b0 = BorderFactory.createLineBorder(Color.LIGHT_GRAY,0);
         TitledBorder b = BorderFactory.createTitledBorder(b0,k,0,0,new Font(Font.MONOSPACED,Font.PLAIN,16));
         b.setTitleColor(Color.GREEN);
         p.setBorder(b);
 
+        p.setBackground(Color.DARK_GRAY);
+
         cont.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY,5));
         cont.add(p,BorderLayout.CENTER);
 
-        this.card_container.add(k,cont);
+        return cont;
+    }
+
+    public void reset(){
+        card_container.removeAll();
         this.updateUI();
     }
 

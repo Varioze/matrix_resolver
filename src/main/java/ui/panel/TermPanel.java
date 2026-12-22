@@ -14,7 +14,7 @@ import static java.awt.event.KeyEvent.VK_ENTER;
 
 public class TermPanel extends JPanel{
 
-    private final MRExecution exec;
+    private MRExecution exec;
 
     //COMPONENT
     private final JTextArea term;
@@ -36,7 +36,6 @@ public class TermPanel extends JPanel{
 
         this.info = create_term_info();
         this.add(info,BorderLayout.NORTH);
-        this.setBorder(null);
 
         this.term = new JTextArea();
         this.term.setLineWrap(true);
@@ -65,13 +64,18 @@ public class TermPanel extends JPanel{
         cont.add(txt);
 
         JButton exec_btn = new JButton();
-        exec_btn.setPreferredSize(new Dimension(30,30));
+        exec_btn.setPreferredSize(new Dimension(80,30));
         exec_btn.addActionListener((ActionEvent e) -> {
             parent.add_log(this.exec.execute(term.getText()));
             this.term.setText("");
             parent.clear_screen();
             add_var_to_screen();
         });
+        exec_btn.setFocusPainted(false);
+        exec_btn.setBorder(BorderFactory.createBevelBorder(0,Color.WHITE, Color.DARK_GRAY));
+        exec_btn.setBackground(Color.LIGHT_GRAY);
+        exec_btn.setText("Execute ►");
+        exec_btn.setFont(new Font(Font.MONOSPACED,Font.BOLD,14));
         cont.add(exec_btn);
 
         return cont;
@@ -85,6 +89,11 @@ public class TermPanel extends JPanel{
                 parent.add_to_screen(k,v);
             }
         }
+    }
+
+    public void reset(){
+        this.exec = new MRExecution();
+        this.term.setText("");
     }
 
 }
