@@ -52,7 +52,7 @@ public class MRLibrary {
         opl.put(POW,new MRPowOperator());
         opl.put(ID,new MRIdmOperator());
         opl.put(INV,new MRInvOperator());
-        opl.put(INV,new MRComOperator());
+        opl.put(COM,new MRComOperator());
 
 
         cmdl = new HashMap<>();
