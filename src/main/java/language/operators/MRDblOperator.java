@@ -8,7 +8,12 @@ import java.util.Map;
 
 public class MRDblOperator extends MROperator{
     @Override
-    public MRValue compute(Map<String, MRValue> cache, String... args) throws MRException, InvalidMatrixException {
-        return value_provider.get_value(cache,args[0]);
+    public MRValue compute(Map<String, MRValue> cache, MRValue... args) throws MRException, InvalidMatrixException {
+        return args[0];
+    }
+
+    @Override
+    public int get_number_of_arguments() {
+        return 1;
     }
 }

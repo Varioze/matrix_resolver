@@ -14,10 +14,10 @@ public class MRDotOperator extends MROperator{
     }
 
     @Override
-    public MRValue compute(Map<String, MRValue> cache, String... args) throws MRException, InvalidMatrixException {
+    public MRValue compute(Map<String, MRValue> cache, MRValue... args) throws MRException, InvalidMatrixException {
         if (args.length != 2) throw new MRException(MRMessage.INVALID_PARAMETERS);
-        MRValue a = value_provider.get_value(cache,args[0]);
-        MRValue b = value_provider.get_value(cache,args[1]);
+        MRValue a = args[0];
+        MRValue b = args[1];
         if (a == null || b == null) throw new MRException(MRMessage.INVALID_PARAMETERS);
 
         if (a.v() instanceof Matrix m1 && b.v() instanceof Matrix m2)
@@ -28,5 +28,10 @@ public class MRDotOperator extends MROperator{
             return new MRValue(m.dot(d));
         else
             throw new MRException(MRMessage.INVALID_OPERATION);
+    }
+
+    @Override
+    public int get_number_of_arguments() {
+        return 2;
     }
 }
