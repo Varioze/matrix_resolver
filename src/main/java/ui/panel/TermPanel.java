@@ -85,7 +85,6 @@ public class TermPanel extends JPanel{
         for (String k : exec.get_cache().keySet()){
             MRValue v = exec.get_from_cache(k);
             if (v != null){
-                System.out.println("cc");
                 parent.add_to_screen(k,v);
             }
         }

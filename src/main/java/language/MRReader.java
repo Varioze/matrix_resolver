@@ -142,8 +142,4 @@ public class MRReader {
         return vars;
     }
 
-    private void fill_arrays_with_empty_string(String[] ss){
-        Arrays.fill(ss, "");
-    }
-
 }

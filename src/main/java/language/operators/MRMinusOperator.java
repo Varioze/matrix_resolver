@@ -30,6 +30,6 @@ public class MRMinusOperator extends MROperator{
 
     @Override
     public int get_number_of_arguments() {
-        return 1;
+        return 2;
     }
 }

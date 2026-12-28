@@ -1,14 +1,14 @@
 package ui.panel;
 
 import language.MRValue;
+import mth.Matrix;
 
 import javax.swing.*;
 import javax.swing.border.Border;
 import javax.swing.border.TitledBorder;
-import javax.swing.text.StyledDocument;
+import javax.swing.text.*;
 import java.awt.*;
 import java.util.Arrays;
-import java.util.Map;
 
 public class ScreenPanel extends JPanel {
 
@@ -53,15 +53,25 @@ public class ScreenPanel extends JPanel {
         cont.setBackground(Color.DARK_GRAY);
 
         JTextPane display = new JTextPane();
-        display.setFocusable(false);
+        display.setFocusable(true);
         display.setEditable(false);
         display.setBackground(Color.LIGHT_GRAY);
         display.setForeground(Color.BLACK);
-        display.setText(v.v().toString());
+        set_display_style(display);
+        display.setText(
+               format_toString(
+                       v.toString()
+               )
+        );
 
         JScrollPane p = new JScrollPane(display);
         Border b0 = BorderFactory.createLineBorder(Color.LIGHT_GRAY,0);
-        TitledBorder b = BorderFactory.createTitledBorder(b0,k,0,0,new Font(Font.MONOSPACED,Font.PLAIN,16));
+        TitledBorder b = BorderFactory.createTitledBorder(
+                b0,
+                (v.v() instanceof Matrix)? "Matrix : " + k : "Number : " + k,
+                0,0,
+                new Font(Font.MONOSPACED,Font.PLAIN,16)
+        );
         b.setTitleColor(Color.GREEN);
         p.setBorder(b);
 
@@ -77,6 +87,92 @@ public class ScreenPanel extends JPanel {
         card_container.removeAll();
         this.updateUI();
     }
+    //asn A = mtx [1.151,2,3|4,5.2,6|7,8,9.81]
+    //1.151,2,3\n4,5.2,6\n7,8,9.81\n
+    private void set_display_style(JTextPane display){
+        SimpleAttributeSet attributes = new SimpleAttributeSet();
+        StyleConstants.setAlignment(
+                attributes,
+                StyleConstants.ALIGN_LEFT);
+        StyleConstants.setFontSize(attributes,25);
+        StyleConstants.setFontFamily(attributes, "Monospaced");
+        StyledDocument doc = display.getStyledDocument();
+        doc.setParagraphAttributes(0,doc.getLength(),attributes,true);
+        display.setDocument(doc);
+    }
+
+    private int[] get_col_width(String m){
+        int[] result;
+        int nb_col=1,len = m.length();
+        for (int i = 0; i < len; i++) {
+            char c = m.charAt(i);
+            if (c == '|') {
+                break;
+            }
+            if (c == ','){
+                nb_col++;
+            }
+        }
+
+        result = new int[nb_col];
+        String tmp = "";
+        Arrays.fill(result,0);
+        int col_index=0;
+        for (int i = 0; i < len; i++) {
+            char c = m.charAt(i);
+            if (c == '|' || c == ',' || i == len -1){
+                result[col_index] = Math.max(tmp.length(),result[col_index]);
+                tmp = "";
+                col_index = (col_index == nb_col-1)? 0 : col_index+1;
+            }
+            else
+                tmp+=c;
+        }
+        System.out.println(Arrays.toString(result));//TODO
+        return result;
+    }
+
+    private String indent(String s, int width){
+        StringBuilder result = new StringBuilder();
+        int total_offset,d,l;
+
+        total_offset = width - s.length();
+        d = total_offset - total_offset/2;
+        l = total_offset - d;
+        result.repeat(" ", Math.max(0, l));
+        result.append(s);
+        result.repeat(" ", Math.max(0, d));
+        return result.toString();
+    }
+
+    private String format_toString(String m){
+        int[] w = get_col_width(m);
+        String result = "";
+        int len = m.length(),w_index=0;
+        String cur_val = "";
+
+        for (int i = 0; i < len; i++) {
+            char c = m.charAt(i);
+            if (c == '|'){
+                result += indent(cur_val,w[w_index]) + '\n';
+                cur_val = "";
+                w_index = (w_index == w.length-1)? 0 : w_index+1;
+            }
+            else if (c == ','){
+                result += indent(cur_val,w[w_index]) + ' ';
+                cur_val = "";
+                w_index = (w_index == w.length-1)? 0 : w_index+1;
+            }
+            else {
+                cur_val += c;
+                if (i == len -1)
+                    result += indent(cur_val,w[w_index]);
+            }
+        }
+        System.out.println(result);//TODO
+        return result;
+    }
+
 
     public void clear_screen(){
         card_container.removeAll();

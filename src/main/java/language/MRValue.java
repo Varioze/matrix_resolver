@@ -34,5 +34,18 @@ public class MRValue {
         return false;
     }
 
+    public String toString(){
+        Object v = v();
+        if (v instanceof Matrix matrix)
+            return matrix.toString();
+        if (v instanceof Double d){
+            Double test_decimal = d - d.intValue();
+            return (test_decimal.equals(0.00000000000))?
+                    ""+ d.intValue() :
+                    d.toString();
+        }
+        return "";
+    }
+
 
 }

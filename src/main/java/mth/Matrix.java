@@ -209,13 +209,18 @@ public class Matrix implements IMatrix{
         StringBuilder res = new StringBuilder();
 
         for (int row = 0; row < nb_row; row++){
-            res.append("|");
             for (int col = 0; col < nb_col; col++){
-                res.append(get_elem(row, col));
+                double d = get_elem(row,col);
+                Double test_decimal = d - (int) d;
+                String d_string = (test_decimal.equals(0.00000000000))?
+                                  ""+ (int) d :
+                        Double.toString(d);
+                res.append(d_string);
                 if (col != nb_col-1)
                     res.append(",");
             }
-            res.append("|\n");
+            if (row != nb_row -1)
+                res.append("|");
         }
 
         return res.toString();
