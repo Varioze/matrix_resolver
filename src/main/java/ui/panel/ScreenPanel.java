@@ -79,17 +79,19 @@ public class ScreenPanel extends JPanel {
         set_display_style(display);
         String txt = (v.v() instanceof Matrix)? format_toString(v.toString()) : v.toString();
         display.setText(txt);
-
+        final int TXT_SIZE = 16;
         JScrollPane p = new JScrollPane(display);
         Border b0 = BorderFactory.createLineBorder(Color.LIGHT_GRAY,0);
         TitledBorder b = BorderFactory.createTitledBorder(
                 b0,
                 (v.v() instanceof Matrix)? "Matrix : " + k : "Number : " + k,
                 0,0,
-                new Font(Font.MONOSPACED,Font.PLAIN,16)
+                new Font(Font.MONOSPACED,Font.PLAIN,TXT_SIZE)
         );
         b.setTitleColor(Color.GREEN);
         p.setBorder(b);
+        if (v.v() instanceof Double)
+            p.setPreferredSize(new Dimension(("Number : " + k).length()*TXT_SIZE,TXT_SIZE*5));
 
         p.setBackground(Color.DARK_GRAY);
 
