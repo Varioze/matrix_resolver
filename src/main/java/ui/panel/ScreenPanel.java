@@ -14,6 +14,9 @@ public class ScreenPanel extends JPanel {
 
     private final JPanel card_container;
 
+    //GRIDBAGCONSTRAINTS
+    private GridBagConstraints gbc = new GridBagConstraints();
+
     public ScreenPanel(){
         super();
         this.setPreferredSize(new Dimension(600,400));
@@ -35,14 +38,30 @@ public class ScreenPanel extends JPanel {
         //CONTAINER
         this.card_container = new JPanel();
         this.card_container.setBackground(Color.LIGHT_GRAY);
-        this.card_container.setLayout(new GridLayout(2,2));
-        this.add(card_container,BorderLayout.CENTER);
+        //this.card_container.setLayout(new GridLayout(2,2));
+        GridBagLayout lay = new GridBagLayout();
+        gbc = new GridBagConstraints();
+        gbc.weightx = 1;
+        gbc.weighty = 1;
+        this.card_container.setLayout(lay);
+        JScrollPane scroll = new JScrollPane(card_container);
+        scroll.setBorder(null);
+        scroll.setBackground(Color.LIGHT_GRAY);
+        this.add(scroll,BorderLayout.CENTER);
 
     }
 
     public void add_var_to_screen(String k,MRValue v){
         JPanel card = create_card(k,v);
-        this.card_container.add(card);
+        this.card_container.add(card,gbc);
+        int cur_gbc_x = gbc.gridx;
+        if (cur_gbc_x < 2){
+            gbc.gridx++;
+        }
+        else {
+            gbc.gridx = 0;
+            gbc.gridy++;
+        }
         this.updateUI();
     }
 
@@ -74,7 +93,7 @@ public class ScreenPanel extends JPanel {
 
         p.setBackground(Color.DARK_GRAY);
 
-        cont.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY,5));
+        cont.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY,1));
         cont.add(p,BorderLayout.CENTER);
 
         return cont;
@@ -84,8 +103,6 @@ public class ScreenPanel extends JPanel {
         card_container.removeAll();
         this.updateUI();
     }
-    //asn A = mtx [1.151,2,3|4,5.2,6|7,8,9.81]
-    //1.151,2,3\n4,5.2,6\n7,8,9.81\n
     private void set_display_style(JTextPane display){
         SimpleAttributeSet attributes = new SimpleAttributeSet();
         StyleConstants.setAlignment(
@@ -126,7 +143,6 @@ public class ScreenPanel extends JPanel {
             else
                 tmp+=c;
         }
-        System.out.println(Arrays.toString(result));//TODO
         return result;
     }
 
@@ -167,9 +183,8 @@ public class ScreenPanel extends JPanel {
                 cur_val += c;
                 if (i == len -1)
                     result += indent(cur_val,w[w_index]);
-            }// ⎤, ⎡, ⎣, ⎦, |
+            }
         }
-        System.out.println(result);//TODO
         return add_border(result,nb_row);
     }
 
@@ -201,6 +216,11 @@ public class ScreenPanel extends JPanel {
 
 
     public void clear_screen(){
+        gbc = new GridBagConstraints();
+        gbc.weightx = 1;
+        gbc.weighty = 1;
+        gbc.gridx = 0;
+        gbc.gridy = 0;
         card_container.removeAll();
     }
 }
