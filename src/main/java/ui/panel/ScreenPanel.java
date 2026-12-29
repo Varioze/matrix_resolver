@@ -58,11 +58,8 @@ public class ScreenPanel extends JPanel {
         display.setBackground(Color.LIGHT_GRAY);
         display.setForeground(Color.BLACK);
         set_display_style(display);
-        display.setText(
-               format_toString(
-                       v.toString()
-               )
-        );
+        String txt = (v.v() instanceof Matrix)? format_toString(v.toString()) : v.toString();
+        display.setText(txt);
 
         JScrollPane p = new JScrollPane(display);
         Border b0 = BorderFactory.createLineBorder(Color.LIGHT_GRAY,0);
@@ -121,6 +118,7 @@ public class ScreenPanel extends JPanel {
         for (int i = 0; i < len; i++) {
             char c = m.charAt(i);
             if (c == '|' || c == ',' || i == len -1){
+                tmp+=c;
                 result[col_index] = Math.max(tmp.length(),result[col_index]);
                 tmp = "";
                 col_index = (col_index == nb_col-1)? 0 : col_index+1;
@@ -147,6 +145,7 @@ public class ScreenPanel extends JPanel {
 
     private String format_toString(String m){
         int[] w = get_col_width(m);
+        int nb_row = 1;
         String result = "";
         int len = m.length(),w_index=0;
         String cur_val = "";
@@ -157,9 +156,10 @@ public class ScreenPanel extends JPanel {
                 result += indent(cur_val,w[w_index]) + '\n';
                 cur_val = "";
                 w_index = (w_index == w.length-1)? 0 : w_index+1;
+                nb_row++;
             }
             else if (c == ','){
-                result += indent(cur_val,w[w_index]) + ' ';
+                result += indent(cur_val,w[w_index]) + "  ";
                 cur_val = "";
                 w_index = (w_index == w.length-1)? 0 : w_index+1;
             }
@@ -167,9 +167,35 @@ public class ScreenPanel extends JPanel {
                 cur_val += c;
                 if (i == len -1)
                     result += indent(cur_val,w[w_index]);
-            }
+            }// ⎤, ⎡, ⎣, ⎦, |
         }
         System.out.println(result);//TODO
+        return add_border(result,nb_row);
+    }
+
+    private String add_border(String s, int nb_row){
+        if (nb_row == 1) return "[" + s + "]";
+
+        String result = "⎡";
+        int cur_row = 1;
+        int len = s.length();
+
+        for (int i = 0; i < len; i++) {
+            char c = s.charAt(i);
+            if (c == '\n'){
+
+                result +=
+                        ((cur_row == 1)? "⎤" : "⎢") +
+                        '\n' +
+                        ((cur_row == nb_row-1)? "⎣" : "⎢");
+
+                cur_row++;
+            }
+            else {
+                result +=
+                        c + ((i == len-1)? "⎦" : "");
+            }
+        }
         return result;
     }
 
