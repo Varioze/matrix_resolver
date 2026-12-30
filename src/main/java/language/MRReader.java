@@ -30,12 +30,14 @@ public class MRReader {
         String op = "";
         for (int i = expr_index; i < line_length; i++) {
             char c = line.charAt(i);
-            if (c != '=' && c != ' ' && c != '(' && c != ')'){
-                op += c;
-                if (op.length() == 3) {
+            if (c == ' '){
+                if (!op.isEmpty()){
                     expr_index = i;
                     break;
                 }
+            }
+            if (c != '=' && c != ' ' && c != '(' && c != ')'){
+                op += c;
             }
         }
 
@@ -43,7 +45,7 @@ public class MRReader {
         String args_string = "";
         int nb_open_parentheses = 0;
         int nb_closed_parentheses = 0;
-        expr_index++; //the character after an operator is always a space (' ')
+        //expr_index++; //the character after an operator is always a space (' ')
         boolean allow_space = false;
         boolean allow_open_parenthese = false;
         boolean allow_closed_parenthese = false;
@@ -68,6 +70,7 @@ public class MRReader {
                 args_string += c;
             else if (c == ' '){
                 args_string += SEP;
+                allow_open_parenthese = false;
                 nb_args++;
             }
             else {
@@ -96,9 +99,9 @@ public class MRReader {
         int line_length = line.length();
 
         for (int i = 0; i < line_length; i++) {
-            cmd_string+=line.charAt(i);
-            if (cmd_string.length() == 3)
+            if (line.charAt(i) == ' ')
                 break;
+            cmd_string+=line.charAt(i);
         }
 
         MRLibrary lib = new MRLibrary();
@@ -110,9 +113,12 @@ public class MRReader {
         int offset = 0;
         int line_length = line.length();
         int number_of_variables = 1;
-
         for (int i = 0; i < line_length; i++) {
-            if (offset >= 3){
+            char c = line.charAt(i);
+            if (c == ' ') break;
+            offset++;
+        }
+        for (int i = offset; i < line_length; i++) {
                 char c = line.charAt(i);
                 if (c == ','){
                     variables_string += SEP;
@@ -124,8 +130,6 @@ public class MRReader {
                 else if (c != ' '){
                     variables_string += c;
                 }
-            }
-            offset++;
         }
 
         String[] vars = new String[number_of_variables];

@@ -27,11 +27,9 @@ public class MRExecution {
         MRCommand cmd = rdr.getCommand(line);
         String[] vars = rdr.getVariables(line);
         MRExpression expr = rdr.getExpression(line);
+        MRInstruction instr = new MRInstruction(cmd,expr,vars);
         try {
-            if (!expr.isNull())
-                cmd.execute(cache, expr.evaluate(cache), vars);
-            else
-                cmd.execute(cache,null,vars);
+            instr.execute(cache);
             return OK + '"' + line + '"';
         } catch (Exception e){
             return FAILED + e.getMessage();

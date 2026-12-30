@@ -39,10 +39,11 @@ public class MRValue {
         if (v instanceof Matrix matrix)
             return matrix.toString();
         if (v instanceof Double d){
-            Double test_decimal = d - d.intValue();
-            return (test_decimal.equals(0.00000000000))?
-                    ""+ d.intValue() :
-                    d.toString();
+            String to_str = d.toString();
+            if (d - d.intValue() == 0) return "" + d.intValue();
+            else return to_str;
+
+
         }
         return "";
     }

@@ -212,7 +212,7 @@ public class Matrix implements IMatrix{
             for (int col = 0; col < nb_col; col++){
                 double d = get_elem(row,col);
                 Double test_decimal = d - (int) d;
-                String d_string = (test_decimal.equals(0.00000000000))?
+                String d_string = (test_decimal.equals(0.0))?
                                   ""+ (int) d :
                         Double.toString(d);
                 res.append(d_string);

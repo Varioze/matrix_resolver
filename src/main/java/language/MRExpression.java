@@ -37,7 +37,7 @@ public class MRExpression {
         for (int i = 0; i < argss.length; i++) {
             MRValue v = mrvb.get_value(cache,argss[i]);
             if (v == null){
-                MRExpression expr = reader.getExpression("= "+argss[i]);//+ '=' because MRReader recognize an expression only if it begin with an equal
+                MRExpression expr = reader.getExpression("= "+argss[i]);//+ '=' because MRReader recognize an expression only if it begins with an equal
                 v = expr.evaluate(cache);
             }
             args[i] = v;

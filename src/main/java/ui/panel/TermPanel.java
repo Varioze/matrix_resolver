@@ -84,7 +84,6 @@ public class TermPanel extends JPanel{
 
     private void add_var_to_screen(){
         for (String k : exec.get_cache().keySet()){
-            System.out.println(Arrays.toString(exec.get_cache().keySet().toArray()));
             MRValue v = exec.get_from_cache(k);
             if (v != null){
                 parent.add_to_screen(k,v);

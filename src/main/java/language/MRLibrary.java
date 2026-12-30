@@ -10,8 +10,8 @@ import java.util.Map;
 
 public class MRLibrary {
     //=======OPERATOR TWO PARAM========
-    public static final String PLUS = "pls";
-    public static final String SUB = "sub";
+    public static final String PLUS = "plus";
+    public static final String SUB = "minus";
     public static final String DOT = "dot";
     public static final String MUL = "mul";
     public static final String POW = "pow";
@@ -21,7 +21,7 @@ public class MRLibrary {
     public static final String DBL = "dbl";
     public static final String MTX = "mtx";
     public static final String TRP = "trp";
-    public static final String ID = "idm";
+    public static final String ID = "id";
     public static final String INV = "inv";
     public static final String COM = "com";
 
