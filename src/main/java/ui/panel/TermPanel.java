@@ -40,7 +40,7 @@ public class TermPanel extends JPanel{
 
         this.term = new JTextArea();
         this.term.setLineWrap(true);
-        this.term.setFont(new Font(Font.MONOSPACED,Font.PLAIN,25));
+        this.term.setFont(new Font(Font.MONOSPACED,Font.PLAIN,16));
         this.term.setBorder(BorderFactory.createLineBorder(Color.DARK_GRAY,5));
         this.term.setForeground(Color.BLACK);
         this.term.setBackground(Color.LIGHT_GRAY);

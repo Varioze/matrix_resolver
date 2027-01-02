@@ -1,15 +1,12 @@
 package language.operators;
 
-import language.DoubleBuilder;
-import language.MRValue;
-import language.MRValueBuilder;
-import language.MatrixBuilder;
+import language.*;
 import language.exception.MRException;
 import mth.exception.InvalidMatrixException;
 
 import java.util.Map;
 
-public abstract class MROperator {
+public abstract class MROperator extends MRComputable {
 
     protected final MRValueBuilder value_provider;
 
@@ -18,6 +15,4 @@ public abstract class MROperator {
     }
 
     public abstract MRValue compute(Map<String,MRValue> cache, MRValue... args) throws MRException, InvalidMatrixException;
-
-    public abstract int get_number_of_arguments();
 }

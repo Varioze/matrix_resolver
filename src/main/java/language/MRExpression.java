@@ -1,6 +1,7 @@
 package language;
 
 import language.exception.MRException;
+import language.function.MRFunction;
 import language.operators.MROperator;
 import mth.exception.InvalidMatrixException;
 
@@ -12,16 +13,12 @@ public class MRExpression {
 
     private String[] argss;
 
-    private MRLibrary lib;
-
     public MRExpression(String operator, String... args){
         this.operator = operator;
         this.argss = args;
-        this.lib = new MRLibrary();
     }
 
     public MRExpression(){
-        this.lib = new MRLibrary();
     }
 
     public boolean isNull(){
@@ -29,8 +26,12 @@ public class MRExpression {
     }
 
     public MRValue evaluate(Map<String,MRValue> cache) throws InvalidMatrixException, MRException {
-        MROperator op = lib.get_op(operator);
-        MRValue[] args = new MRValue[op.get_number_of_arguments()];
+        MRComputable cmp = MRLibrary.get_op(operator);
+        if (cmp == null)
+            cmp = MRLibrary.get_fct(operator);
+
+
+        MRValue[] args = new MRValue[cmp.get_number_of_arguments()];
         MRValueBuilder mrvb = new MRValueBuilder();
         MRReader reader = new MRReader();
 
@@ -42,7 +43,11 @@ public class MRExpression {
             }
             args[i] = v;
         }
-        return op.compute(cache,args);
+            if (cmp instanceof MRFunction f)
+                return f.compute(argss);
+            else if (cmp != null){ return ((MROperator) cmp).compute(cache,args);}
+            else throw new MRException("cannot resolve " + '"' + operator + '"' + " operator");
+
 
     }
 }

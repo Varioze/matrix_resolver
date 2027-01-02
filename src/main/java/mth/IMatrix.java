@@ -29,8 +29,9 @@ public interface IMatrix {
      * @param col column number
      * @param row row number
      * @return element at matrix[row][col]
+     * @throws InvalidMatrixException
      */
-    public double get_elem(int row,int col);
+    public double get_elem(int row,int col) throws InvalidMatrixException;
 
     /**
      * Check if two matrix are the same size
@@ -56,8 +57,9 @@ public interface IMatrix {
     /**
      * compute the transposed version of a matrix
      * @return A^T where A is a matrix
+     * @throws InvalidMatrixException
      */
-    public Matrix transpose();
+    public Matrix transpose() throws InvalidMatrixException;
 
     /**
      * compute A^n
@@ -97,4 +99,12 @@ public interface IMatrix {
      * @throws InvalidMatrixException when matrix is not square
      */
     public Matrix com() throws InvalidMatrixException;
+
+    /**
+     * return the vector according to the index provided by the user
+     * @param index index of the vector (first one is 0)
+     * @return a Matrix corresponding to the vector
+     * @throws InvalidMatrixException
+     */
+    public Matrix get_vec(int index) throws InvalidMatrixException;
 }

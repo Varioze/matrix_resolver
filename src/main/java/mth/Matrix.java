@@ -3,6 +3,8 @@ package mth;
 import mth.exception.InvalidMatrixException;
 import mth.exception.MatrixMessage;
 
+import java.util.Objects;
+
 public class Matrix implements IMatrix{
 
     private double[][] m;
@@ -28,7 +30,7 @@ public class Matrix implements IMatrix{
         double[][] result = new double[nb_row][nb_col];
         for(int row = 0; row < nb_row; row++){
             for (int col = 0; col < nb_col; col++) {
-                double em = get_elem(row,col);
+                double em = get_elem_safe(row,col);
                 result[row][col] = em * x;
             }
         }
@@ -59,8 +61,12 @@ public class Matrix implements IMatrix{
     }
 
     @Override
-    public double get_elem(int row, int col) {
-        return m[row][col];
+    public double get_elem(int row, int col) throws InvalidMatrixException{
+        try {
+            return m[row][col];
+        } catch (Exception e){
+            throw new InvalidMatrixException("Invalid coordinates");
+        }
     }
 
     @Override
@@ -101,7 +107,7 @@ public class Matrix implements IMatrix{
     }
 
     @Override
-    public Matrix transpose() {
+    public Matrix transpose() throws InvalidMatrixException{
         double[][] result = new double[nb_col][nb_row];
 
         for (int col = 0; col < nb_col; col++){
@@ -190,13 +196,26 @@ public class Matrix implements IMatrix{
     }
 
     @Override
+    public Matrix get_vec(int index) throws InvalidMatrixException {
+        if (index >= nb_col) throw new InvalidMatrixException("index is superior to the number of column");
+        if (index < 0) throw new InvalidMatrixException("index can't be negative");
+
+        double[][] vec = new double[nb_row][1];
+        for (int i = 0; i < nb_row; i++) {
+            vec[i][0] = get_elem_safe(i,index);
+        }
+
+        return new Matrix(vec);
+    }
+
+    @Override
     public boolean equals(Object obj){
         if (obj instanceof Matrix m2) {
             if (! are_same_dim(m2)) return false;
 
             for (int row = 0; row < nb_row; row++) {
                 for (int col = 0; col < nb_col; col++) {
-                    if (this.get_elem(row, col) != m2.get_elem(row, col))
+                    if (! Objects.equals(this.get_elem_safe(row, col), m2.get_elem_safe(row, col)))
                         return false;
                 }
             }
@@ -210,7 +229,7 @@ public class Matrix implements IMatrix{
 
         for (int row = 0; row < nb_row; row++){
             for (int col = 0; col < nb_col; col++){
-                double d = get_elem(row,col);
+                double d = get_elem_safe(row,col);
                 Double test_decimal = d - (int) d;
                 String d_string = (test_decimal.equals(0.0))?
                                   ""+ (int) d :
@@ -247,5 +266,9 @@ public class Matrix implements IMatrix{
         }
 
         return new Matrix(result);
+    }
+
+    private Double get_elem_safe(int row,int col){
+        return m[row][col];
     }
 }

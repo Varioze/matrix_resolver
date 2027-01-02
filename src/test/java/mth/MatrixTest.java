@@ -120,7 +120,7 @@ public class MatrixTest {
     }
 
     @Test
-    void test_transpose_1(){
+    void test_transpose_1() throws InvalidMatrixException{
         Matrix m = new Matrix(matrix_2x3);
         Matrix mt = m.transpose();
         double [][] excepted_result = {{1, 4},
@@ -131,7 +131,7 @@ public class MatrixTest {
     }
 
     @Test
-    void test_transpose_2(){
+    void test_transpose_2() throws InvalidMatrixException{
         Matrix m = new Matrix(matrix_2x3);
         Matrix mt = m.transpose();
         Matrix mtt = mt.transpose();

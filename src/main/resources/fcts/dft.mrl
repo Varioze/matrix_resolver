@@ -1,0 +1,5 @@
+//NAME: dft
+//PARAM: 0
+def A;
+asn A = mtx [1,2,3|4,0,6|7,8,9];
+return A;

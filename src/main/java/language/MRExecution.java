@@ -12,23 +12,20 @@ public class MRExecution {
 
     private final Map<String, MRValue> cache;
 
-    private final MRLibrary lib;
-
     public static final String OK = "OK -> Execution de ";
     public static final String FAILED = "FAILED -> ";
 
     public MRExecution(){
         cache = new HashMap<>();
-        lib = new MRLibrary();
     }
 
     public String execute(String line){
-        MRReader rdr = new MRReader();
-        MRCommand cmd = rdr.getCommand(line);
-        String[] vars = rdr.getVariables(line);
-        MRExpression expr = rdr.getExpression(line);
-        MRInstruction instr = new MRInstruction(cmd,expr,vars);
         try {
+            MRReader rdr = new MRReader();
+            MRCommand cmd = rdr.getCommand(line);
+            String[] vars = rdr.getVariables(line);
+            MRExpression expr = rdr.getExpression(line);
+            MRInstruction instr = new MRInstruction(cmd,expr,vars);
             instr.execute(cache);
             return OK + '"' + line + '"';
         } catch (Exception e){

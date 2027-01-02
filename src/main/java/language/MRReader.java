@@ -1,6 +1,7 @@
 package language;
 
 import language.commands.MRCommand;
+import language.exception.MRException;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -32,13 +33,13 @@ public class MRReader {
             char c = line.charAt(i);
             if (c == ' '){
                 if (!op.isEmpty()){
-                    expr_index = i;
                     break;
                 }
             }
             if (c != '=' && c != ' ' && c != '(' && c != ')'){
                 op += c;
             }
+            expr_index++;
         }
 
         //iterate through the line to find arguments
@@ -94,18 +95,18 @@ public class MRReader {
 
     }
 
-    public MRCommand getCommand(String line){
+    public MRCommand getCommand(String line) throws MRException {
         String cmd_string = "";
         int line_length = line.length();
 
         for (int i = 0; i < line_length; i++) {
             if (line.charAt(i) == ' ')
                 break;
-            cmd_string+=line.charAt(i);
+            if (line.charAt(i) != '\r')
+                cmd_string+=line.charAt(i);
         }
 
-        MRLibrary lib = new MRLibrary();
-        return lib.get_cmd(cmd_string);
+        return MRLibrary.get_cmd(cmd_string);
     }
 
     public String[] getVariables(String line){
